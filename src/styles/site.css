@@ -1,0 +1,274 @@
+/* 2118_chilling_cafe_pet_grooming 的版面。手機優先：390px 為準，48rem 起平板、64rem 起電腦。
+   美術方向（2026-12-21）：森林寄宿的章節書。母題是「章節牌＋芥末細線」：每區標題前一塊綠色方形牌（明體章節數字，CSS 計數），
+   一條芥末黃細線從標題拉到右緣。版面一律左右分割、半幅出血；滿版色場：首屏、服務（米白）、特色（鼠尾草綠）、價目（半幅綠）、聯絡（芥末黃）。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html.menu-open { overflow: hidden; }
+body { margin: 0; background: var(--c-bg); color: var(--c-text); font-family: var(--font-body); font-size: 1.125rem; line-height: 1.8; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+p, dl, dd, figure { margin: 0; overflow-wrap: anywhere; }
+a { color: var(--c-link); }
+.wrap { width: min(100% - 2 * var(--gutter), var(--content-width)); margin-inline: auto; }
+.page-main { padding-block: 3rem; }
+
+/* ── 母題：章節牌。綠色方牌裡是明體章節數字（只數看得到的區塊），右邊明體標題，英文小字（data-en）在標題上方，
+   芥末黃細線從標題拉到容器右緣 ── */
+.lodge { counter-reset: chap; }
+.chap { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); counter-increment: chap; font-size: clamp(2rem, 7.5vw, 3rem); }
+.chap::before {
+  content: counter(chap, decimal-leading-zero); flex: none; display: grid; place-items: center;
+  width: 1.75em; height: 1.75em; background: var(--forest); color: var(--mustard);
+  font-family: var(--font-heading); font-size: 0.75em; font-style: italic; font-weight: 700; letter-spacing: -0.02em;
+}
+.chap::after { content: ""; flex: 1 1 2rem; min-width: 2rem; height: 2px; background: var(--mustard); }
+.chap-text { min-width: 0; }
+.chap-text::before { content: attr(data-en); display: block; margin-bottom: 0.1rem; color: var(--mustard-ink); font-family: var(--font-heading); font-size: 1.125rem; font-style: italic; font-weight: 400; letter-spacing: 0.06em; line-height: 1.4; }
+.contact .chap-text::before { color: var(--forest-deep); }
+@media (min-width: 64rem) { .chap { font-size: 3.75rem; gap: 1.5rem; } }
+.chap-onmustard::before { background: var(--forest); }
+.chap-onmustard::after { background: var(--forest); }
+
+/* 按鈕：直角 */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 1.6rem; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.btn[hidden] { display: none; }
+.btn-mustard { background: var(--mustard); color: var(--forest-deep); }
+.btn-mustard:hover, .btn-mustard:focus-visible { background: var(--on-forest); }
+.btn-cream { color: var(--on-forest); box-shadow: inset 0 0 0 2px var(--on-forest-muted); }
+.btn-cream:hover, .btn-cream:focus-visible { background: var(--on-forest); color: var(--forest-deep); }
+.btn-green { background: var(--forest); color: var(--on-forest); }
+.btn-green:hover, .btn-green:focus-visible { background: var(--forest-deep); }
+
+/* ── 導覽 ── */
+.navbar { position: sticky; top: 0; z-index: 40; background: var(--c-bg); border-bottom: 2px solid var(--mustard); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; color: var(--forest); font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; text-decoration: none; }
+.brand-mark { flex: none; width: 1.25rem; height: 1.25rem; background: var(--forest); box-shadow: inset 0 -0.35rem 0 var(--mustard); }
+.brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-toggle { flex: none; min-height: 3rem; padding: 0 1.25rem; background: var(--forest); color: var(--on-forest); border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.nav-links { display: none; }
+.nav-links.is-open { position: fixed; inset: var(--header-h) 0 0 0; z-index: 60; display: flex; flex-direction: column; padding: 1rem var(--gutter) 2rem; background: var(--ivory); overflow-y: auto; }
+.nav-links.is-open a { display: flex; align-items: center; min-height: 4.5rem; border-bottom: 1px solid var(--mustard); color: var(--forest); font-family: var(--font-heading); font-size: 1.75rem; text-decoration: none; }
+@media (min-width: 64rem) {
+  .nav-toggle { display: none; }
+  .nav-links { display: flex; gap: 0.5rem; }
+  .nav-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; color: var(--c-text); font-weight: 700; text-decoration: none; box-shadow: inset 0 -2px 0 oklch(0 0 0 / 0); }
+  .nav-links a:hover, .nav-links a:focus-visible { box-shadow: inset 0 -3px 0 var(--mustard); }
+}
+
+/* ── 首屏：左右分割。手機也左右：左 2/3 深綠實心字塊、右 1/3 一條直幅照片，從頂端到首屏底；
+   電腦左右各半，照片出血到右緣。字不壓照片 ── */
+.hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); min-height: calc(100svh - var(--header-h) - 4.25rem); }
+.hero-panel { display: flex; align-items: center; background: var(--forest); color: var(--on-forest); container-type: inline-size; }
+.hero-text { display: grid; gap: 1.25rem; justify-items: start; width: 100%; padding: 2.5rem 1rem 2.5rem var(--gutter); }
+.hero-name {
+  width: 100%; font-size: max(1.125rem, min(3rem, calc((100cqi - var(--gutter) - 1rem) / var(--chars) * 0.97)));
+  font-weight: 700; line-height: 1.15; letter-spacing: 0.02em; color: var(--on-forest);
+}
+.hero-lead { font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.6; color: var(--mustard); }
+.hero-hours { display: grid; gap: 0.25rem; padding-top: 1rem; border-top: 1px solid var(--mustard); color: var(--on-forest-muted); font-size: 1.125rem; line-height: 1.6; }
+.hero-hours-label { color: var(--on-forest); font-weight: 700; }
+.hero-actions { display: grid; gap: 0.75rem; width: 100%; margin-top: 0.5rem; }
+.hero-media { position: relative; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 70%; }
+@media (min-width: 48rem) {
+  .hero-actions { display: flex; flex-wrap: wrap; width: auto; }
+}
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(52rem, calc(100svh - var(--header-h))); }
+  .hero-text { max-width: calc(var(--content-width) / 2); margin-left: auto; padding: 5rem 4rem 5rem var(--edge); gap: 1.75rem; }
+  .hero-name { font-size: max(1.125rem, min(6rem, calc((100cqi - var(--edge) - 4rem) / var(--chars) * 0.97))); line-height: 1.1; }
+  .hero-lead { font-size: 2rem; }
+  .hero-hours { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 1.25rem; }
+  .hero-photo { object-position: 50% 62%; }
+}
+
+/* ── 最新消息：明體日期＋細線 ── */
+.news { padding-block: calc(var(--space) * 0.75) calc(var(--space) * 0.5); }
+.news-list { margin: 0; padding: 0; list-style: none; }
+.notice-item { display: grid; gap: 0.25rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--c-border); }
+.notice-date { font-family: var(--font-heading); color: var(--mustard-ink); font-weight: 700; font-size: 1.25rem; }
+.notice-title { font-size: 1.25rem; }
+@media (min-width: 48rem) { .notice-item { grid-template-columns: 10rem 1fr; align-items: baseline; } }
+
+/* ── 店家介紹：滿版寬幅照片（出血），米白卡切進照片下緣 ── */
+.about { padding-bottom: var(--space); }
+.about-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; }
+.about-card { position: relative; margin-top: -4rem; padding: 2rem 1.5rem 0; background: var(--c-bg); }
+.about-body { font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.9; }
+@media (min-width: 64rem) {
+  .about-photo { aspect-ratio: 16 / 7; }
+  .about-card { width: 58%; margin: -12rem 0 0 auto; padding: 3.5rem 3.5rem 0; }
+  .about-body { font-size: 1.75rem; }
+}
+
+/* ── 服務項目：停住換圖。電腦：左半照片框停住（出血到左緣），右邊清單，捲到中段那一項時左邊換成它的照片，
+   那一項左邊亮一條芥末黃。手機：一項一屏，整幅直幅照片＋下方文字。米白滿版色場 ── */
+.services { padding-block: var(--space); background: var(--paper); }
+.stops-panel { display: none; }
+.stops { margin: 0; padding: 0; list-style: none; counter-reset: stop; }
+.stop { counter-increment: stop; padding-bottom: 3rem; }
+.stop-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.stop-text { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: baseline; padding: 1.25rem var(--gutter) 0; }
+.stop-text::before { content: counter(stop, decimal-leading-zero); grid-row: span 3; font-family: var(--font-heading); font-size: 3.5rem; font-style: italic; line-height: 1; color: var(--mustard-ink); }
+.stop-title { font-size: 2rem; }
+.stop-for { color: var(--mustard-ink); font-weight: 700; }
+.stop-desc { color: var(--c-muted); font-size: 1.125rem; }
+@media (min-width: 64rem) {
+  .stops-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .stops-panel { position: sticky; top: var(--header-h); display: block; height: calc(100svh - var(--header-h)); max-height: 56rem; }
+  .stops-frames { display: grid; height: 100%; }
+  .stops-frame { grid-area: 1 / 1; opacity: 0; transition: opacity 0.5s ease; }
+  .stops-frame.is-active { opacity: 1; }
+  .stops-frame-photo { width: 100%; height: 100%; object-fit: cover; }
+  .stop-photo { display: none; }
+  .stops { padding: 2rem var(--edge) 2rem 4rem; }
+  .stop { padding: 0; }
+  .stop-text { padding: 1.25rem 0 1.25rem 1.5rem; border-bottom: 1px solid var(--c-border); box-shadow: inset 4px 0 0 oklch(0 0 0 / 0); transition: box-shadow 0.3s; }
+  .stop.is-active .stop-text { box-shadow: inset 5px 0 0 var(--mustard); }
+  .stop-text::before { font-size: 4.5rem; }
+  .stop-title { font-size: 2.25rem; }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: reduce) { .stops-frame { transition: none; } }
+
+/* ── 特色與安全：鼠尾草綠滿版色場，超大明體數字（展示字時刻 1），芥末細線分隔 ── */
+.features { position: relative; padding-block: var(--space) calc(var(--space) + 4rem); background: var(--sage); }
+.facts { display: grid; margin: 0; padding: 0; list-style: none; }
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.5rem 0; border-top: 2px solid var(--mustard); }
+.fact-figure { display: flex; align-items: baseline; color: var(--forest); }
+.fact-value { font-family: var(--font-heading); font-size: 5.5rem; font-weight: 700; font-style: italic; line-height: 0.9; letter-spacing: -0.04em; }
+.fact-unit { margin-left: 0.25rem; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; }
+.fact-label { font-size: 1.25rem; font-weight: 700; }
+@media (min-width: 64rem) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  .fact { grid-template-columns: 1fr; padding-top: 2rem; }
+  .fact-value { font-size: 10rem; }
+  .fact-unit { font-size: 2.25rem; }
+  .fact-label { font-size: 1.5rem; }
+}
+
+/* ── 照片：一張大照（客戶的 gallery 圖位）跨進上面的綠色場，右邊兩張直幅錯位 ── */
+.gallery { padding-bottom: var(--space); }
+.gallery-grid { display: grid; gap: 2rem; }
+.gallery-main { position: relative; width: calc(100% - var(--gutter)); aspect-ratio: 3 / 2; margin-top: -4rem; object-fit: cover; }
+.gallery-side { padding-inline: var(--gutter); }
+.gallery-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.gallery-sub-1 { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; }
+.gallery-sub-2 { aspect-ratio: 1; object-fit: cover; width: 100%; margin-top: 4rem; }
+@media (min-width: 64rem) {
+  .gallery-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+  .gallery-main { width: 100%; margin-top: -8rem; }
+  .gallery-side { padding: 3rem var(--edge) 0 0; }
+}
+
+/* ── 價目表：左半鼠尾草綠色場出血到左緣（標題與計價條件），右半價目，金額明體大字（展示字時刻 2） ── */
+.pricing { padding-bottom: var(--space); }
+.pricing-split { display: grid; }
+.pricing-side { padding: 3rem var(--gutter) 2.5rem; background: var(--sage); }
+.pricing-note { display: grid; gap: 0.25rem; font-size: 1.125rem; }
+.pricing-note-label { font-family: var(--font-heading); font-weight: 700; color: var(--forest); }
+.price-table { min-width: 0; padding: 2rem var(--gutter) 0; }
+.price-head { display: grid; padding-bottom: 0.75rem; border-bottom: 2px solid var(--forest); color: var(--c-muted); font-weight: 700; }
+.price-h-name { display: none; }
+.price-rows { display: grid; }
+.price-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem 0.75rem; padding: 1.25rem 0; border-bottom: 1px solid var(--c-border); }
+.price-row > * { min-width: 0; }
+.price-plan { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline; }
+.price-name { font-size: 1.75rem; }
+.price-duration { color: var(--c-muted); }
+.price-cell { font-family: var(--font-heading); font-size: 1.375rem; font-weight: 700; color: var(--forest); }
+@media (min-width: 64rem) {
+  .pricing-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+  .pricing-side { padding: 5rem 4rem 5rem var(--edge); }
+  .pricing-note { font-size: 1.25rem; }
+  .price-table { padding: 5rem var(--edge) 2rem 4rem; }
+  .price-head, .price-row { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: baseline; }
+  .price-h-name { display: block; }
+  .price-h-cols { grid-column: 2 / -1; font-size: 1.25rem; letter-spacing: 0.12em; }
+  .price-plan { grid-column: auto; display: grid; }
+  .price-name { font-size: 2.25rem; }
+  .price-cell { font-size: 1.75rem; }
+}
+
+/* ── 第一次來：直幅照片出血到左緣、跨出區塊上緣；右邊明體大數字＋細線串起的時間軸 ── */
+.process { padding-bottom: var(--space); }
+.process-split { display: grid; gap: 2rem; }
+.process-photo { width: 70%; aspect-ratio: 3 / 4; object-fit: cover; }
+.process-main { padding-inline: var(--gutter); }
+.timeline { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.timeline .step-item { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; column-gap: 1rem; padding-bottom: 2rem; counter-increment: step; }
+.timeline .step-item::before { content: counter(step); grid-row: span 2; display: block; width: auto; height: auto; background: none; color: var(--forest); font-family: var(--font-heading); font-size: 3.75rem; font-style: italic; font-weight: 700; line-height: 1; text-align: center; border-radius: 0; }
+.timeline .step-item::after { content: ""; position: absolute; left: 2.25rem; top: 4.25rem; bottom: 0.5rem; width: 2px; background: var(--mustard); }
+.timeline .step-item:last-child::after { display: none; }
+.timeline .step-title { font-size: 1.75rem; }
+.timeline .step-desc { font-size: 1.125rem; }
+@media (min-width: 64rem) {
+  .process-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
+  .process-photo { width: 100%; margin-top: -6rem; aspect-ratio: 4 / 5; }
+  .process-main { padding: 2rem var(--edge) 0 0; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; }
+  .timeline .step-item { grid-template-columns: 6rem 1fr; }
+  .timeline .step-item::before { font-size: 5.5rem; }
+  .timeline .step-item::after { display: none; }
+  .timeline .step-item { padding: 1.5rem 0; border-top: 2px solid var(--mustard); }
+  .timeline .step-title { font-size: 2rem; }
+  .timeline .step-desc { font-size: 1.25rem; }
+}
+
+/* ── 美容師：直幅照片並排，明體名牌（綠色細框、芥末底線）切進照片下緣 ── */
+.team { padding-block: calc(var(--space) * 0.5) var(--space); }
+.groomers { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.groomer { align-self: start; }
+.groomer-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+.groomer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
+.groomer-plate { position: relative; margin: 0 0 1.5rem -2rem; padding: 1rem 1.25rem; background: var(--c-bg); border-left: 4px solid var(--mustard); }
+.groomer-name { font-size: 2rem; }
+.groomer-role { color: var(--mustard-ink); font-weight: 700; }
+@media (min-width: 48rem) { .groomers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .groomer { display: block; } .groomer-plate { width: 85%; margin: -2.5rem 0 0 auto; } }
+@media (min-width: 64rem) {
+  .groomers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  .groomer:nth-child(3n + 1) { margin-top: 5rem; }
+  .groomer-name { font-size: 2.5rem; }
+}
+
+/* ── 交通方式：左半鼠尾草綠字塊（地址明體大字），右半直線街區圖出血到右緣；虛線圈是接送範圍 ── */
+.map-split { display: grid; }
+.map-side { padding: 3rem var(--gutter); background: var(--sage); }
+.map-address { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; line-height: 1.5; color: var(--forest); }
+.map-facts { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+.map-facts dt { font-weight: 700; color: var(--mustard-ink); }
+.map-art { width: 100%; height: 22rem; background: var(--paper); color: oklch(0.9 0.02 120); }
+.map-art .lane { color: oklch(0.93 0.015 110); }
+.map-art .block { fill: oklch(0.95 0.02 140); color: var(--forest); }
+.map-art .park { fill: var(--sage); color: oklch(0.85 0.04 140); }
+.map-art .area { stroke: var(--mustard-ink); }
+.map-art .pin { fill: var(--forest); }
+.map-art .pin-stem { stroke: var(--forest); }
+@media (min-width: 64rem) {
+  .map-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .map-side { padding: 5rem 4rem 5rem var(--edge); }
+  .map-address { font-size: 2.5rem; }
+  .map-art { height: 100%; min-height: 36rem; }
+}
+
+/* ── 聯絡與預約：芥末黃滿版色場，電話明體超大（展示字時刻 3） ── */
+.contact { padding-block: var(--space); background: var(--mustard); color: var(--forest-deep); }
+.contact-grid { display: grid; gap: 1.5rem; }
+.contact .chap::before { color: var(--mustard); }
+.contact-phone { color: var(--forest-deep); font-family: var(--font-heading); font-size: clamp(2.5rem, 11vw, 7.5rem); font-weight: 700; line-height: 1; text-decoration: none; }
+.contact-phone[hidden] { display: none; }
+.contact-row .contact-address .contact-label { color: var(--forest-deep); }
+.contact-row .contact-button { background: var(--forest); color: var(--on-forest); border-radius: 0; font-weight: 700; }
+.contact-row .contact-button + .contact-button { background: var(--paper); color: var(--forest-deep); }
+
+/* ── 頁尾：深森林綠（只有頁尾與首屏左半是深色） ── */
+.footer { padding: 3.5rem 0 3rem; background: var(--forest-deep); color: var(--on-forest); }
+.footer-grid { display: grid; gap: 1.5rem; }
+.footer-name { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; }
+.footer-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.footer-label { margin-right: 0.75rem; color: var(--mustard); font-weight: 700; }
+.footer-legal { display: grid; gap: 0.25rem; padding-top: 1.25rem; border-top: 1px solid var(--mustard); }
+.footer a { color: var(--on-forest); }
+@media (min-width: 64rem) { .footer-grid { grid-template-columns: 1fr 2fr; } .footer-legal { grid-column: 1 / -1; } }

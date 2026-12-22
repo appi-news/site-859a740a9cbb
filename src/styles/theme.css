@@ -1,0 +1,29 @@
+/* 2118_chilling_cafe_pet_grooming：4.2 自然溫和（cape 寵物美容產業規格 §4.0、§4.2）。
+   米白底；主色深森林綠（只在首屏左半做實心大塊，頁尾也是），芥末黃只用在按鈕、細線與聯絡色場；淡鼠尾草綠做滿版色場；
+   明體標題、黑體內文；全部直角（A1）。 */
+:root {
+  --c-bg: oklch(0.978 0.012 88);
+  --c-surface: oklch(0.94 0.025 140);
+  --c-text: oklch(0.26 0.03 155);
+  --c-muted: oklch(0.42 0.03 150);
+  --c-link: oklch(0.4 0.07 152);
+  --c-accent: oklch(0.82 0.13 86);
+  --c-on-accent: oklch(0.24 0.04 150);
+  --c-border: oklch(0.85 0.03 120);
+  --forest: oklch(0.36 0.06 152);
+  --forest-deep: oklch(0.29 0.05 152);
+  --on-forest: oklch(0.97 0.015 90);
+  --on-forest-muted: oklch(0.86 0.03 120);
+  --mustard: oklch(0.82 0.13 86);
+  --mustard-ink: oklch(0.5 0.1 80);
+  --sage: oklch(0.93 0.032 140);
+  --ivory: oklch(0.978 0.012 88);
+  --paper: oklch(0.995 0.005 90);
+  --font-body: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+  --content-width: 78rem;
+  --header-h: 4.5rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --space: clamp(4rem, 9vw, 8rem);
+  --edge: max(var(--gutter), calc((100vw - var(--content-width)) / 2));
+}

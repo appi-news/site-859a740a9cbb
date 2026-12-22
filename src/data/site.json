@@ -1,0 +1,105 @@
+{
+  "platform": {
+    "siteUrl": "https://site-859a740a9cbb.appi-news.workers.dev",
+    "gaId": null,
+    "gscToken": null,
+    "labels": {
+      "org.license": "特定寵物業許可證字號",
+      "org.evaluation": "評鑑等級"
+    },
+    "hoursTitle": "營業時間",
+    "hoursValue": {
+      "open": "營業",
+      "closed": "公休"
+    }
+  },
+  "fields": {
+    "org.name": "試跑寵物美容",
+    "org.tagline": "把毛孩洗乾淨，也讓牠安心。",
+    "org.license": "",
+    "org.evaluation": "",
+    "about.text": "",
+    "contact.phone": "02-0000-0000",
+    "contact.line": "",
+    "contact.bookingUrl": "",
+    "contact.email": "trial@example.com",
+    "contact.address": "臺北市中正區試跑路 1 號",
+    "contact.mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E8%A9%A6%E8%B7%91%E8%B7%AF%201%20%E8%99%9F",
+    "access.transit": "",
+    "access.parking": "",
+    "access.area": "",
+    "hours.note": "",
+    "pricing.columns": "",
+    "pricing.note": ""
+  },
+  "repeats": {
+    "notice": [],
+    "service": [
+      {
+        "service.title": "小美容",
+        "service.desc": "洗澡、吹整、剪指甲、清耳朵、剃腳底毛、擠肛門腺",
+        "service.audience": "",
+        "service.duration": "約 90 分鐘"
+      },
+      {
+        "service.title": "大美容",
+        "service.desc": "小美容全部項目、全身毛髮修剪、頭部尾巴修剪",
+        "service.audience": "",
+        "service.duration": ""
+      },
+      {
+        "service.title": "住宿",
+        "service.desc": "獨立住宿房、定時餵食、每日梳理、戶外活動、住宿期間洗澡",
+        "service.audience": "",
+        "service.duration": ""
+      },
+      {
+        "service.title": "安親",
+        "service.desc": "白天托顧 10:00–19:00、超過 21:00 未接回改為住宿一晚",
+        "service.audience": "",
+        "service.duration": ""
+      }
+    ],
+    "stat": [],
+    "price": [],
+    "step": [
+      {
+        "step.title": "預約",
+        "step.desc": "電話或 LINE。"
+      },
+      {
+        "step.title": "攜帶",
+        "step.desc": "三年內的疫苗施打證明。"
+      },
+      {
+        "step.title": "到店",
+        "step.desc": "確認服務項目，簽名。"
+      },
+      {
+        "step.title": "接回",
+        "step.desc": "依約定時間。"
+      }
+    ],
+    "doctor": []
+  },
+  "sections": {
+    "hero": true,
+    "news": false,
+    "about": true,
+    "services": true,
+    "features": false,
+    "gallery": true,
+    "pricing": false,
+    "process": true,
+    "team": false,
+    "map": true,
+    "contact": true,
+    "footer": true
+  },
+  "images": {},
+  "author": {
+    "name": "王小美",
+    "title": "店長",
+    "credentials": []
+  }
+}

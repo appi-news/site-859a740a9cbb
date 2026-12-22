@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/core/Section.astro';
+import Field from '../components/core/Field.astro';
+import Repeat from '../components/core/Repeat.astro';
+import Image from '../components/core/Image.astro';
+import RepeatImage from '../components/core/RepeatImage.astro';
+import ContactButtons from '../components/core/ContactButtons.astro';
+import NoticeList from '../components/core/NoticeList.astro';
+import StepList from '../components/core/StepList.astro';
+import AudienceLabel from '../components/core/AudienceLabel.astro';
+import { BOOKING_LINK, contactHref, field, site } from '../lib/site';
+import { STRINGS } from '../lib/strings';
+import { AUDIENCE, COPY, GALLERY_IMAGES, SERVICE_IMAGES, TEAM_IMAGES } from '../lib/copy';
+
+// 4.2 自然溫和（cape 寵物美容產業規格 §4.0、§4.2；研究 in11 Tor Patrol、in13 Paws in Harmony、jp06 ani TERRACE）。
+// 首屏左右分割：左半深森林綠實心字塊（全頁唯一的深色，規格 §3.1），右半直幅寵物照片（圖庫 hero-5，窗邊交誼廳的柴犬）不壓字；
+// 手機不改上下：左 2/3 綠底字塊、右 1/3 一條直幅照片。服務是「停住換圖」：電腦版左半照片停住，捲到哪一項換那一項的照片。
+// 美術方向（2026-12-21）：森林寄宿的章節書。明體大字、每區標題是一塊綠色方形章節牌（明體數字）＋一條芥末黃細線拉到右緣；
+// 版面一律左右分割（半幅出血），米白、淡鼠尾草綠、芥末黃三種滿版色場和白底交錯；照片一律直角、直幅不裁圓。
+const booking = contactHref(BOOKING_LINK.kind, field(BOOKING_LINK.name));
+const phone = contactHref('tel', field('contact.phone'));
+const map = contactHref('https', field('contact.mapUrl'));
+const empty = (name: string) => field(name).trim() === '';
+const cta = site.platform.cta ?? STRINGS.compliance.cta;
+// 店名一行：字數決定字級（手機在 2/3 寬的綠塊裡縮字，電腦至少 4.5rem）
+const nameChars = Math.max(5, [...field('org.name')].length);
+---
+<Layout title={field('org.name')} description={field('org.tagline')} isHome>
+  <main class="lodge">
+    <Section id="hero" class="hero">
+      <div class="hero-panel">
+        <div class="hero-text">
+          <h1 class="hero-name" style={`--chars: ${nameChars}`}><Field name="org.name" /></h1>
+          <Field name="org.tagline" as="p" class="hero-lead" />
+          <p class="hero-hours" data-show-if="hours.note" hidden={empty('hours.note')}><span class="hero-hours-label">{COPY.hours}</span><Field name="hours.note" /></p>
+          <div class="hero-actions">
+            <a class="btn btn-mustard" data-link={BOOKING_LINK.name} data-kind={BOOKING_LINK.kind} href={booking || undefined} hidden={booking === ''} rel="noopener">{cta.booking}</a>
+            <a class="btn btn-cream" data-link="contact.phone" data-kind="tel" href={phone || undefined} hidden={phone === ''}>{cta.phone}</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <Image name="hero" fallback="/assets/template/hero.jpg" alt="" width={800} height={1200} class="hero-photo" loading="eager" />
+      </div>
+    </Section>
+
+    <Section id="news" requires="notice" class="news">
+      <div class="wrap news-grid">
+        <h2 class="chap"><span class="chap-text" data-en="News">{COPY.news}</span></h2>
+        <NoticeList class="news-list" />
+      </div>
+    </Section>
+
+    <Section id="about" class="about">
+      <Image name="about" fallback="/assets/template/about.jpg" alt="" width={1600} height={900} class="about-photo" />
+      <div class="wrap about-wrap">
+        <div class="about-card">
+          <h2 class="chap"><span class="chap-text" data-en="Our lodge">{COPY.about}</span></h2>
+          <Field name="about.text" as="p" class="about-body" />
+        </div>
+      </div>
+    </Section>
+
+    <Section id="services" requires="service" class="services">
+      <div class="wrap services-head">
+        <h2 class="chap"><span class="chap-text" data-en="Services">{COPY.services}</span></h2>
+      </div>
+      <div class="stops-grid">
+        <div class="stops-panel" aria-hidden="true">
+          <Repeat name="service" min={1} max={8} as="div" class="stops-frames">
+            {(item: Record<string, string>, index: number) => (
+              <div class:list={['stops-frame', { 'is-active': index === 0 }]} data-repeat-item>
+                <RepeatImage group="service" item={item} index={index} fallbacks={SERVICE_IMAGES} alt="" width={800} height={1200} class="stops-frame-photo" />
+              </div>
+            )}
+          </Repeat>
+        </div>
+        <Repeat name="service" min={1} max={8} as="ol" class="stops">
+          {(item: Record<string, string>, index: number) => (
+            <li class:list={['stop', { 'is-active': index === 0 }]} data-repeat-item data-stop={index}>
+              <RepeatImage group="service" item={item} index={index} fallbacks={SERVICE_IMAGES} alt="" width={800} height={1200} class="stop-photo" />
+              <div class="stop-text">
+                <h3 class="stop-title" data-field="service.title">{item['service.title']}</h3>
+                <AudienceLabel as="p" field="service.audience" value={item['service.audience']} labels={AUDIENCE} class="stop-for" />
+                <p class="stop-desc" data-field="service.desc">{item['service.desc']}</p>
+              </div>
+            </li>
+          )}
+        </Repeat>
+      </div>
+    </Section>
+
+    <Section id="features" requires="stat" class="features">
+      <div class="wrap features-grid">
+        <h2 class="chap chap-onsage"><span class="chap-text" data-en="Safety">{COPY.features}</span></h2>
+        <Repeat name="stat" min={0} max={3} as="ul" class="facts">
+          {(item: Record<string, string>) => (
+            <li class="fact" data-repeat-item>
+              <p class="fact-figure"><span class="fact-value" data-field="stat.value">{item['stat.value']}</span><span class="fact-unit" data-field="stat.unit">{item['stat.unit']}</span></p>
+              <p class="fact-label" data-field="stat.label">{item['stat.label']}</p>
+            </li>
+          )}
+        </Repeat>
+      </div>
+    </Section>
+
+    <Section id="gallery" class="gallery">
+      <div class="gallery-grid">
+        <Image name="gallery" fallback="/assets/template/gallery-6.jpg" alt="" width={1200} height={800} class="gallery-main" />
+        <div class="gallery-side">
+          <h2 class="chap"><span class="chap-text" data-en="Gallery">{COPY.gallery}</span></h2>
+          <div class="gallery-pair">
+            {GALLERY_IMAGES.map((g, i) => (
+              <img class={`gallery-sub gallery-sub-${i + 1}`} src={g.src} alt="" width={g.w} height={g.h} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+
+    <Section id="pricing" requires="price" class="pricing">
+      <div class="pricing-split">
+        <div class="pricing-side">
+          <h2 class="chap"><span class="chap-text" data-en="Price list">{COPY.pricing.title}</span></h2>
+          <p class="pricing-note" data-show-if="pricing.note" hidden={empty('pricing.note')}><span class="pricing-note-label">{COPY.pricing.note}</span><Field name="pricing.note" /></p>
+        </div>
+        <div class="price-table" role="table" aria-label={COPY.pricing.title}>
+          <div class="price-head" role="row">
+            <span role="columnheader" class="price-h-name">{COPY.pricing.name}</span>
+            <span role="columnheader" class="price-h-cols"><Field name="pricing.columns" /></span>
+          </div>
+          <Repeat name="price" min={0} max={8} as="div" class="price-rows">
+            {(item: Record<string, string>) => (
+              <div class="price-row" role="row" data-repeat-item>
+                <div class="price-plan" role="rowheader">
+                  <h3 class="price-name" data-field="price.name">{item['price.name']}</h3>
+                  <p class="price-duration" data-field="price.duration">{item['price.duration']}</p>
+                </div>
+                <p class="price-cell" role="cell"><span data-field="price.amount">{item['price.amount']}</span></p>
+                <p class="price-cell" role="cell"><span data-field="price.amount2">{item['price.amount2']}</span></p>
+                <p class="price-cell" role="cell"><span data-field="price.amount3">{item['price.amount3']}</span></p>
+              </div>
+            )}
+          </Repeat>
+        </div>
+      </div>
+    </Section>
+
+    <Section id="process" requires="step" class="process">
+      <div class="process-split">
+        <img class="process-photo" src="/assets/template/gallery-9.jpg" alt="" width="800" height="1200" loading="lazy" decoding="async" />
+        <div class="process-main">
+          <h2 class="chap"><span class="chap-text" data-en="First visit">{COPY.process}</span></h2>
+          <StepList min={0} class="timeline" />
+        </div>
+      </div>
+    </Section>
+
+    <Section id="team" requires="doctor" class="team">
+      <div class="wrap">
+        <h2 class="chap"><span class="chap-text" data-en="Our groomers">{COPY.team.title}</span></h2>
+        <Repeat name="doctor" min={0} max={4} as="ul" class="groomers">
+          {(item: Record<string, string>, index: number) => (
+            <li class="groomer" data-repeat-item>
+              <RepeatImage group="doctor" item={item} index={index} fallbacks={TEAM_IMAGES} alt="" width={800} height={1200} class="groomer-photo" />
+              <div class="groomer-plate">
+                <h3 class="groomer-name" data-field="doctor.name">{item['doctor.name']}</h3>
+                <p class="groomer-role" data-field="doctor.title">{item['doctor.title']}</p>
+                <p class="groomer-exp" data-field="doctor.experience">{item['doctor.experience']}</p>
+              </div>
+            </li>
+          )}
+        </Repeat>
+      </div>
+    </Section>
+
+    <Section id="map" class="map">
+      <div class="map-split">
+        <div class="map-side">
+          <h2 class="chap"><span class="chap-text" data-en="Access">{COPY.map.title}</span></h2>
+          <Field name="contact.address" as="p" class="map-address" />
+          <dl class="map-facts">
+            <div data-show-if="access.area" hidden={empty('access.area')}><dt>{COPY.map.area}</dt><dd><Field name="access.area" /></dd></div>
+            <div data-show-if="access.transit" hidden={empty('access.transit')}><dt>{COPY.map.transit}</dt><dd><Field name="access.transit" /></dd></div>
+            <div data-show-if="access.parking" hidden={empty('access.parking')}><dt>{COPY.map.parking}</dt><dd><Field name="access.parking" /></dd></div>
+          </dl>
+          <a class="btn btn-green" data-link="contact.mapUrl" data-kind="https" href={map || undefined} hidden={!map} rel="noopener">{COPY.map.open}</a>
+        </div>
+        <svg class="map-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="square">
+            <path d="M0 210H600M0 430H600M190 0V600M420 0V600" stroke-width="26" class="road" />
+            <path d="M0 100H190M420 320H600M300 210V430M190 520H420" stroke-width="8" class="lane" />
+            <rect x="214" y="234" width="182" height="172" class="block" stroke-width="2" />
+            <rect x="40" y="250" width="120" height="150" class="park" stroke-width="2" />
+          </g>
+          <circle cx="305" cy="320" r="230" fill="none" stroke-width="3" stroke-dasharray="2 12" class="area" />
+          <rect x="283" y="298" width="44" height="44" class="pin" />
+          <path d="M305 342v34" stroke-width="4" class="pin-stem" />
+        </svg>
+      </div>
+    </Section>
+
+    <Section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <h2 class="chap chap-onmustard"><span class="chap-text" data-en="Booking">{COPY.contact}</span></h2>
+        <a class="contact-phone" data-link="contact.phone" data-kind="tel" href={phone || undefined} hidden={phone === ''}><Field name="contact.phone" /></a>
+        <ContactButtons booking class="contact-row" />
+      </div>
+    </Section>
+  </main>
+
+  <script>
+    // 停住換圖：電腦版左半的照片框停住，右邊清單捲到視窗中段的那一項，左邊換成那一項的照片
+    const stops = [...document.querySelectorAll<HTMLElement>('.stops .stop')];
+    const frames = [...document.querySelectorAll<HTMLElement>('.stops-frames .stops-frame')];
+    const show = (i: number) => {
+      stops.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      frames.forEach((f, k) => f.classList.toggle('is-active', k === i));
+    };
+    if (stops.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) show(stops.indexOf(e.target as HTMLElement));
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      stops.forEach((s) => io.observe(s));
+    }
+  </script>
+</Layout>
